@@ -1,18 +1,29 @@
 name: Core Tests
 
 on:
+  # Branches other than main run through pull_request only, so a push to an
+  # open pull request starts one run, not two. workflow_dispatch runs a
+  # branch that has no pull request.
   push:
+    branches: [main]
   pull_request:
+    # closed: only to cancel this PR's runs (see concurrency); jobs skip it
+    types: [opened, synchronize, reopened, closed]
   workflow_call:  # from release.yml
+  workflow_dispatch:
 
 permissions:
   contents: read
+
+concurrency:
+  group: core-tests-${{ github.event.pull_request.number && format('pr-{0}', github.event.pull_request.number) || github.run_id }}
+  cancel-in-progress: true
 
 jobs:
   commits:
     runs-on: ubuntu-latest
     # Conventional Commits does not work on workflow_dispatch from release.yml
-    if: ${{ github.event_name == 'push' || github.event_name == 'pull_request' }}
+    if: ${{ (github.event_name == 'push' || github.event_name == 'pull_request') && github.event.action != 'closed' }}
     steps:
       - name: Harden Runner
         uses: step-security/harden-runner@bf7454d06d71f1098171f2acdf0cd4708d7b5920 # v2.20.0
@@ -28,7 +39,7 @@ jobs:
 
   check-newsfragments:
     name: Changelog Fragment Check
-    if: github.event_name == 'pull_request'
+    if: github.event_name == 'pull_request' && github.event.action != 'closed'
     runs-on: ubuntu-latest
     steps:
       - name: Harden Runner
@@ -62,7 +73,7 @@ jobs:
   # This verifies that the release.yml version will pass too
   check-changelog: 
     name: Changelog Construction Check
-    if: github.event_name == 'pull_request'
+    if: github.event_name == 'pull_request' && github.event.action != 'closed'
     runs-on: ubuntu-latest
     steps:
       - name: Harden Runner
@@ -91,6 +102,7 @@ jobs:
 
   code-quality:
     name: Code Quality Checks
+    if: github.event.action != 'closed'
     runs-on: ubuntu-24.04
     steps:
       - name: Harden Runner
@@ -120,6 +132,7 @@ jobs:
 
   unit-tests:
     name: Unit Tests
+    if: github.event.action != 'closed'
     runs-on: ${{ matrix.platform }}
     strategy:
       # OS images: https://github.com/actions/runner-images
@@ -165,7 +178,7 @@ jobs:
   # NOTE: add any new jobs in this workflow to "needs".
   all-tests-passed:
     name: All Tests Passed
-    if: always()
+    if: ${{ always() && github.event.action != 'closed' }}
     needs: [commits, check-newsfragments, check-changelog, code-quality, unit-tests]
     runs-on: ubuntu-latest
     steps:

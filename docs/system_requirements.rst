@@ -34,7 +34,7 @@ Supported platforms
    - Podman 1.0+: Tested on :term:`RHEL` 6 and RHEL 7. Non-RHEL hosts are untested for Podman.
 - macOS
    - macOS is fully supported for the ``peat`` executable, development, and the Python API, on both Apple Silicon (arm64) and Intel (x86_64) Macs.
-   - Tested in CI (GitHub Actions) on every commit:
+   - Tested in CI (GitHub Actions) on every push to ``main`` and every pull request:
       - macOS 15 Sequoia (Apple Silicon): Python 3.11, 3.12, and 3.13
       - macOS 15 Sequoia (Intel): Python 3.12
       - macOS 26 Tahoe (Apple Silicon): Python 3.12

@@ -1,17 +1,28 @@
 name: Container Tests
 
 on:
+  # Branches other than main run through pull_request only, so a push to an
+  # open pull request starts one run, not two. workflow_dispatch runs a
+  # branch that has no pull request.
   push:
+    branches: [main]
   pull_request:
+    # closed: only to cancel this PR's runs (see concurrency); jobs skip it
+    types: [opened, synchronize, reopened, closed]
   workflow_call:
   workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: container-tests-${{ github.event.pull_request.number && format('pr-{0}', github.event.pull_request.number) || github.run_id }}
+  cancel-in-progress: true
+
 jobs:
   openplcv4-tests:
     name: OpenPLC Runtime v4
+    if: github.event.action != 'closed'
     runs-on: ubuntu-24.04
     steps:
       - name: Harden Runner
@@ -73,6 +84,7 @@ jobs:
 
   mysql-tests:
     name: MySQL
+    if: github.event.action != 'closed'
     runs-on: ubuntu-24.04
     services:
       mysql:

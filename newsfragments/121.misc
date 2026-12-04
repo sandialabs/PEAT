@@ -1,0 +1,1 @@
+Changed the Build, Core Tests, and Container Tests workflows to run one time for each push to a pull request, not two times. Added cancellation of the in-progress CI runs of a pull request when it gets a new push or closes.

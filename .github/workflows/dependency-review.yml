@@ -1,12 +1,19 @@
 name: Dependency Review
 on:
   pull_request:
+    # closed: only to cancel this PR's runs (see concurrency); jobs skip it
+    types: [opened, synchronize, reopened, closed]
 
 permissions:
   contents: read
 
+concurrency:
+  group: dependency-review-${{ github.event.pull_request.number && format('pr-{0}', github.event.pull_request.number) || github.run_id }}
+  cancel-in-progress: true
+
 jobs:
   dependency-review:
+    if: github.event.action != 'closed'
     runs-on: ubuntu-latest
     steps:
       - name: Harden Runner

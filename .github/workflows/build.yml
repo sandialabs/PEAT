@@ -1,9 +1,14 @@
 name: Build
 
 on:
+  # Branches other than main run through pull_request only, so a push to an
+  # open pull request starts one run, not two. workflow_dispatch runs a
+  # branch that has no pull request.
   push:
-    branches:  # don't build on tags
+    branches: [main]
   pull_request:
+    # closed: only to cancel this PR's runs (see concurrency); jobs skip it
+    types: [opened, synchronize, reopened, closed]
   workflow_dispatch:
   workflow_call:  # from release.yml
     inputs:
@@ -15,6 +20,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: build-${{ github.event.pull_request.number && format('pr-{0}', github.event.pull_request.number) || github.run_id }}
+  cancel-in-progress: true
+
 env:
   # The release workflow builds the artifacts *before* it creates the release
   # tag, so the SCM-derived version would be the previous release. Stamp the
@@ -25,6 +34,7 @@ env:
 jobs:
   docs:
     name: Build Documentation (HTML and manpage)
+    if: github.event.action != 'closed'
     runs-on: ubuntu-24.04
     steps:
       # This will block outbound connections that aren't explicitly allowed
@@ -81,6 +91,7 @@ jobs:
 
   python-build:
     name: Build Python package
+    if: github.event.action != 'closed'
     runs-on: ubuntu-latest
     steps:
       - name: Harden Runner
@@ -126,6 +137,7 @@ jobs:
 
   linux-build:
     name: Build Linux Executables
+    if: github.event.action != 'closed'
     # NOTE: ubuntu-24 needed for python3.12
     runs-on: ubuntu-24.04
     steps:
@@ -187,6 +199,7 @@ jobs:
 
   windows-build:
     name: Build Windows Executables
+    if: github.event.action != 'closed'
     runs-on: windows-latest
     steps:
       - name: Harden Runner
@@ -235,6 +248,7 @@ jobs:
 
   macos-build:
     name: Build macOS Executable (${{ matrix.arch }})
+    if: github.event.action != 'closed'
     # Build on the oldest tested macOS release so the executable runs on it and newer releases
     runs-on: ${{ matrix.platform }}
     strategy:
