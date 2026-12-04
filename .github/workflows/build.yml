@@ -33,7 +33,7 @@ jobs:
       # endpoints from StepSecurity report, update list of endpoints, then change back
       # to "block".
       - name: Harden Runner
-        uses: step-security/harden-runner@bf7454d06d71f1098171f2acdf0cd4708d7b5920 # v2.20.0
+        uses: step-security/harden-runner@v2.20.0
         with:
           egress-policy: block
           allowed-endpoints: >
@@ -48,7 +48,7 @@ jobs:
             motd.ubuntu.com:443
             packages.microsoft.com:443
       - name: Checkout repository
-        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7
+        uses: actions/checkout@v7.0.0
         with:
             fetch-tags: true
             fetch-depth: 0  # checkout full history
@@ -59,7 +59,7 @@ jobs:
           sudo apt-get install -y --no-install-recommends graphviz
           dot -V
       - name: Setup PDM
-        uses: pdm-project/setup-pdm@94a823180e06fcde4ad29308721954a521c96ed0 # v4
+        uses: pdm-project/setup-pdm@v4.4
         with:
           python-version: "3.12"
           cache: true
@@ -69,12 +69,12 @@ jobs:
       - name: Build docs (HTML and manpage)
         run: pdm run docs
       - name: Upload HTML docs artifacts
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@v7.0.1
         with:
           name: peat_docs
           path: _docs_html/**/*
       - name: Upload manpage artifact
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@v7.0.1
         with:
           name: manpage
           path: _docs_man/peat.1
@@ -84,7 +84,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Harden Runner
-        uses: step-security/harden-runner@bf7454d06d71f1098171f2acdf0cd4708d7b5920 # v2.20.0
+        uses: step-security/harden-runner@v2.20.0
         with:
           egress-policy: block
           allowed-endpoints: >
@@ -95,12 +95,12 @@ jobs:
             pypi.org:443
             raw.githubusercontent.com:443
       - name: Checkout repository
-        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7
+        uses: actions/checkout@v7.0.0
         with:
           fetch-tags: true
           fetch-depth: 0  # checkout full history
       - name: Setup PDM
-        uses: pdm-project/setup-pdm@94a823180e06fcde4ad29308721954a521c96ed0 # v4
+        uses: pdm-project/setup-pdm@v4.4
         with:
           python-version: "3.12"
           cache: true
@@ -116,7 +116,7 @@ jobs:
       - name: List files in wheel
         run: pdm run python -m zipfile --list dist/*.whl
       - name: Upload artifacts
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@v7.0.1
         with:
           name: python_package
           path: |
@@ -130,16 +130,16 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - name: Harden Runner
-        uses: step-security/harden-runner@bf7454d06d71f1098171f2acdf0cd4708d7b5920 # v2.20.0
+        uses: step-security/harden-runner@v2.20.0
         with:
           egress-policy: audit
       - name: Checkout repository
-        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7
+        uses: actions/checkout@v7.0.0
         with:
           fetch-tags: true
           fetch-depth: 0  # checkout full history
       - name: Install apt dependencies
-        uses: awalsh128/cache-apt-pkgs-action@553a35bb8ebd9fcabcb1c9451aa4c98e1b4ca8a9 # v1.6.3
+        uses: awalsh128/cache-apt-pkgs-action@v1.6.3
         with:
           packages: python3-dev python3-pip patchelf binutils scons libpq-dev libpq5
       # For some reason setup-pdm action isn't playing nice with PyInstaller,
@@ -177,7 +177,7 @@ jobs:
           ./dist/sneakypeat --help
           ./dist/sneakypeat --scan localhost
       - name: Upload artifacts
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@v7.0.1
         with:
           name: linux_exe
           path: |
@@ -190,16 +190,16 @@ jobs:
     runs-on: windows-latest
     steps:
       - name: Harden Runner
-        uses: step-security/harden-runner@bf7454d06d71f1098171f2acdf0cd4708d7b5920 # v2.20.0
+        uses: step-security/harden-runner@v2.20.0
         with:
           egress-policy: audit
       - name: Checkout repository
-        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7
+        uses: actions/checkout@v7.0.0
         with:
           fetch-tags: true
           fetch-depth: 0  # checkout full history
       - name: Setup PDM
-        uses: pdm-project/setup-pdm@94a823180e06fcde4ad29308721954a521c96ed0 # v4
+        uses: pdm-project/setup-pdm@v4.4
         with:
           python-version: "3.12"
           cache: true
@@ -225,7 +225,7 @@ jobs:
           ./dist/sneakypeat.exe --help
           ./dist/sneakypeat.exe --scan -v localhost
       - name: Upload artifacts
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@v7.0.1
         with:
           name: windows_exe
           path: |
@@ -246,16 +246,16 @@ jobs:
             arch: x86_64
     steps:
       - name: Harden Runner
-        uses: step-security/harden-runner@bf7454d06d71f1098171f2acdf0cd4708d7b5920 # v2.20.0
+        uses: step-security/harden-runner@v2.20.0
         with:
           egress-policy: audit
       - name: Checkout repository
-        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7
+        uses: actions/checkout@v7.0.0
         with:
           fetch-tags: true
           fetch-depth: 0  # checkout full history
       - name: Setup PDM
-        uses: pdm-project/setup-pdm@94a823180e06fcde4ad29308721954a521c96ed0 # v4
+        uses: pdm-project/setup-pdm@v4.4
         with:
           python-version: "3.12"
           cache: true
@@ -275,7 +275,7 @@ jobs:
           ./dist/peat parse -vVV -d AwesomeTool -I examples/example_peat_module/ -- examples/example_peat_module/awesome_output.json
           mv dist/peat "dist/peat_macos_${{ matrix.arch }}"
       - name: Upload artifacts
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@v7.0.1
         with:
           name: macos_exe_${{ matrix.arch }}
           path: dist/peat_macos_${{ matrix.arch }}

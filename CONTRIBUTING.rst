@@ -381,6 +381,40 @@ Helpful PDM commands
    # Build docker
    pdm run build-docker
 
+   # Update the lockfile of the GitHub Actions (see "Updating GitHub Actions")
+   pdm run update-actions
+
+Updating GitHub Actions
+^^^^^^^^^^^^^^^^^^^^^^^
+The GitHub workflows refer to each action by a full version tag, such as ``actions/checkout@v7.0.0``. The lockfile, `.github/workflows/actions.lock <https://github.com/sandialabs/PEAT/blob/main/.github/workflows/actions.lock>`__, records the commit of each action and of the actions that it uses. GitHub Actions runs only the recorded commits. Refer to `Workflow dependency lockfiles <https://docs.github.com/en/actions/concepts/security/workflow-dependency-lockfiles>`__ for more information.
+
+Do not edit the lockfile by hand. The `gh actions-lock <https://github.com/github/gh-actions-lock>`__ extension of the `GitHub CLI <https://cli.github.com/>`__ writes it. To install the extension, run:
+
+.. code-block:: bash
+
+   gh extension install github/gh-actions-lock
+
+To update the version of an action, or after you add a workflow or change a ``uses:`` line:
+
+#. Change the version tag in the ``uses:`` line, for example ``@v7.0.0`` to ``@v7.0.1``.
+#. Update the lockfile from the root of the repository:
+
+   .. code-block:: bash
+
+      pdm run update-actions
+
+#. Review the changes, then commit the lockfile together with the workflow files.
+
+To check the lockfile without changes to any files, run:
+
+.. code-block:: bash
+
+   pdm run verify-actions
+
+If a command reports an error, refer to the `troubleshooting guide <https://github.com/github/gh-actions-lock/blob/main/docs/troubleshooting.md>`__ of the extension.
+
+The ``Actions lockfile`` job of the `Core Tests workflow <https://github.com/sandialabs/PEAT/blob/main/.github/workflows/tests.yml>`__ runs the same check for every push and every pull request.
+
 
 PR Review Guidelines
 --------------------

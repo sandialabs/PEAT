@@ -1,0 +1,1 @@
+Added ``.github/workflows/actions.lock``, which locks the actions of the GitHub workflows. The workflows now refer to each action by its version tag.
