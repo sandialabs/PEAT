@@ -158,7 +158,7 @@ There are three forms of testing:
 - Unit tests: uses ``pytest`` to test the CLI interface and individual functions and methods in the code. There are also unit tests that only run against live devices in CI, these are marked with ``@pytest.mark.gitlab_ci_only``.
 - Live tests: run the PEAT executable against live devices and an Elasticsearch server in a separate repository's CI pipeline. This validates the "end to end" user experience. However, it won't catch logic failures (e.g. bad output or missing files) and failures are more time consuming to debug than with unit tests. **NOTE: these tests are not run on GitHub**.
 
-Unit tests and code quality checks run in GitHub Actions (``.github/workflows/tests.yml``) on every push and pull request, on Linux, Windows, and macOS (Apple Silicon and Intel). The tested OS and Python versions are listed in :ref:`platforms-section`. The ``All Tests Passed`` job only succeeds if every other job in that workflow passed (or was skipped), so it's the single status check to mark as required in the repository's branch protection rules.
+Unit tests and code quality checks run in GitHub Actions (``.github/workflows/tests.yml``) on every push to ``main`` and every pull request, on Linux, Windows, and macOS (Apple Silicon and Intel). The tested OS and Python versions are listed in :ref:`platforms-section`. The ``All Tests Passed`` job only succeeds if every other job in that workflow passed (or was skipped), so it's the single status check to mark as required in the repository's branch protection rules.
 
 Running the tests
 -----------------

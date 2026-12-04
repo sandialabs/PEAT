@@ -7,6 +7,8 @@ on:
   pull_request:
     branches:
       - main
+    # closed: only to cancel this PR's runs (see concurrency); jobs skip it
+    types: [opened, synchronize, reopened, closed]
   schedule:
     - cron: "0 0 * * 1"
   workflow_dispatch:
@@ -14,9 +16,14 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: codeql-${{ github.event.pull_request.number && format('pr-{0}', github.event.pull_request.number) || github.run_id }}
+  cancel-in-progress: true
+
 jobs:
   analyze:
     name: Analyze
+    if: github.event.action != 'closed'
     runs-on: ubuntu-latest
     permissions:
       actions: read
