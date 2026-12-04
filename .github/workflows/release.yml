@@ -48,7 +48,7 @@ jobs:
       already_updated: ${{ steps.changelog_check.outputs.already_updated }}
     steps:
       - name: Harden Runner
-        uses: step-security/harden-runner@bf7454d06d71f1098171f2acdf0cd4708d7b5920 # v2.20.0
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
         with:
           egress-policy: block
           allowed-endpoints: >
@@ -111,7 +111,7 @@ jobs:
       TARGET_BRANCH: ${{ inputs.target_branch }}
     steps:
       - name: Harden Runner
-        uses: step-security/harden-runner@bf7454d06d71f1098171f2acdf0cd4708d7b5920 # v2.20.0
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
         with:
           egress-policy: block
           allowed-endpoints: >
@@ -181,7 +181,7 @@ jobs:
       TARGET_BRANCH: ${{ inputs.target_branch }}
     steps:
       - name: Harden Runner
-        uses: step-security/harden-runner@bf7454d06d71f1098171f2acdf0cd4708d7b5920 # v2.20.0
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
         with:
           egress-policy: audit
       - name: Validate tag name
@@ -262,7 +262,7 @@ jobs:
       RELEASE_TITLE: ${{ inputs.release_title }}
     steps:
       - name: Harden Runner
-        uses: step-security/harden-runner@bf7454d06d71f1098171f2acdf0cd4708d7b5920 # v2.20.0
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
         with:
           egress-policy: block
           allowed-endpoints: >
@@ -275,6 +275,8 @@ jobs:
             pypi.org:443
             files.pythonhosted.org:443
             azure.archive.ubuntu.com:80
+            *.archive.ubuntu.com:80
+            security.ubuntu.com:80
             esm.ubuntu.com:443
             motd.ubuntu.com:443
             packages.microsoft.com:443
@@ -286,7 +288,7 @@ jobs:
           ref: ${{ inputs.target_branch }}
       # Each artifact uploaded by build.yml (actions/upload-artifact "name:"
       # values: linux_exe, windows_exe, macos_exe_arm64, macos_exe_x86_64,
-      # peat_docs, manpage, python_package) is
+      # peat_docs, manpage, pdf_docs, python_package) is
       # downloaded into a directory of the same name in the working directory.
       - name: Download build artifacts
         uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
@@ -299,6 +301,7 @@ jobs:
           ls -lAht ./macos_exe_x86_64
           ls -lAht ./peat_docs
           ls -lAht ./manpage
+          ls -lAht ./pdf_docs
           ls -lAht ./python_package
       - name: Mark files executable
         run: |
@@ -323,9 +326,10 @@ jobs:
           cp windows_exe/peat.exe peat_windows/
           ls -lAht peat_windows/
           zip -r "peat_windows_${{ env.TAG_NAME }}.zip" peat_windows/
-      - name: Zip up HTML docs
+      - name: Zip up the docs (HTML, manpage, and PDF)
         run: |
           cp manpage/peat.1 peat_docs/
+          cp pdf_docs/peat.pdf peat_docs/
           zip -r peat_docs.zip peat_docs/
       - name: Verify release files exist
         shell: bash
@@ -343,6 +347,7 @@ jobs:
           test -f "peat_linux_${TAG_NAME}.tgz"
           test -f "peat_windows_${TAG_NAME}.zip"
           test -f "peat_docs.zip"
+          test -f "pdf_docs/peat.pdf"
           test -f "linux_exe/peat"
           test -f "windows_exe/peat.exe"
           test -f "macos_exe_arm64/peat_macos_arm64"
@@ -366,6 +371,7 @@ jobs:
             peat_windows_${{ env.TAG_NAME }}.zip
             peat_docs.zip
             manpage/peat.1
+            pdf_docs/peat.pdf
             python_package/*.whl
             python_package/*.tar.gz
             linux_exe/sneakypeat
