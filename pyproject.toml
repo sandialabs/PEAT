@@ -267,7 +267,7 @@ lint = [
 test = [
     # Handles most of the testing work, including execution
     # Docs: https://docs.pytest.org/en/stable/contents.html
-    "pytest~=8.2",
+    "pytest~=9.2",
 
     # "Coverage" is how much of the code is actually run (it's "coverage")
     # Generates coverage reports from test suite runs
@@ -733,9 +733,13 @@ exclude = [
 ]
 
 
-# Configuration for pytest
-# https://docs.pytest.org/en/latest/reference/customize.html#pyproject-toml
-[tool.pytest.ini_options]
+# Configuration for pytest, in the native TOML table of pytest 9
+# https://docs.pytest.org/en/stable/reference/customize.html#pyproject-toml
+[tool.pytest]
+minversion = "9.2"
+# Fail on unregistered markers and unknown configuration keys
+strict_markers = true
+strict_config = true
 # verbosity_assertions = 2
 testpaths = ["tests"]
 norecursedirs = [
@@ -755,7 +759,7 @@ markers = [
 ]
 # This is apparently the only straightforward to exclude a file from collection in pytest in 2025...sigh
 # The other option is to add a hook to conftest.py...
-addopts = "--ignore-glob='*forked_telnetlib.py'"
+addopts = ["--ignore-glob=*forked_telnetlib.py"]
 
 
 # Configuration for coverage.py
