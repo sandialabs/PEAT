@@ -1,1 +1,1 @@
-Added zizmor security checks of the GitHub Actions workflows to pre-commit and CI.
+Added zizmor security checks to pre-commit and CI, and a lockfile (``.github/workflows/actions.lock``) for the actions of the GitHub workflows.

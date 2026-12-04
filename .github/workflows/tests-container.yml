@@ -15,11 +15,11 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - name: Harden Runner
-        uses: step-security/harden-runner@bf7454d06d71f1098171f2acdf0cd4708d7b5920 # v2.20.0
+        uses: step-security/harden-runner@v2.24.0
         with:
           egress-policy: audit
       - name: Checkout repository
-        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
       - name: Start OpenPLC Container & Seed Data
@@ -57,7 +57,7 @@ jobs:
           fi
           echo "Login Successfull"
       - name: Setup PDM
-        uses: pdm-project/setup-pdm@94a823180e06fcde4ad29308721954a521c96ed0 # v4.4
+        uses: pdm-project/setup-pdm@v4.6
         with:
           python-version: "3.12"
           cache: true
@@ -67,7 +67,7 @@ jobs:
         run: |
           pdm run pytest --basetemp=./pytest_files -s -v --run-container ./tests/modules/openplc/test_openplcv4_container.py
       - name: Upload Test Results
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: openplcv4-test-results
           path: pytest_files/
@@ -90,15 +90,15 @@ jobs:
           --health-retries 10
     steps:
       - name: Harden Runner
-        uses: step-security/harden-runner@bf7454d06d71f1098171f2acdf0cd4708d7b5920 # v2.20.0
+        uses: step-security/harden-runner@v2.24.0
         with:
           egress-policy: audit
       - name: Checkout repository
-        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
       - name: Setup PDM
-        uses: pdm-project/setup-pdm@94a823180e06fcde4ad29308721954a521c96ed0 # v4.4
+        uses: pdm-project/setup-pdm@v4.6
         with:
           python-version: "3.12"
           cache: true
@@ -112,7 +112,7 @@ jobs:
           MYSQL_PASSWORD: testpass
         run: pdm run pytest --basetemp=./pytest_files -s -v --run-container ./tests/protocols/test_mysql_integration.py
       - name: Upload Test Results
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: mysql-test-results
           path: pytest_files/
