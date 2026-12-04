@@ -4,8 +4,8 @@
 [metadata]
 groups = ["default", "dev", "docs", "exe", "lint", "test"]
 strategy = []
-lock_version = "4.5.0"
-content_hash = "sha256:6f6962681be193db32aa6af1c9e02449931741863f7ffe65d3603ab1efe7f169"
+lock_version = "4.6.0"
+content_hash = "sha256:175c2456c72b30353a9fc18a0ea2309628630c63c1fade9b987f1b26b6603f17"
 
 [[metadata.targets]]
 requires_python = ">=3.11,<3.14"
@@ -1787,26 +1787,26 @@ files = [
 
 [[package]]
 name = "pytest"
-version = "8.4.2"
-requires_python = ">=3.9"
+version = "9.2.0"
+requires_python = ">=3.10"
 summary = "pytest: simple powerful testing with Python"
 dependencies = [
     "colorama>=0.4; sys_platform == \"win32\"",
     "exceptiongroup>=1; python_version < \"3.11\"",
-    "iniconfig>=1",
-    "packaging>=20",
-    "pluggy<2,>=1.5",
-    "pygments>=2.7.2",
-    "tomli>=1; python_version < \"3.11\"",
+    "iniconfig>=2",
+    "packaging>=24",
+    "pluggy<2,>=1.6",
+    "pygments>=2.15",
+    "tomli>=2; python_version < \"3.11\"",
 ]
 files = [
-    {file = "pytest-8.4.2-py3-none-any.whl", hash = "sha256:872f880de3fc3a5bdc88a11b39c9710c3497a547cfa9320bc3c5e62fbf272e79"},
-    {file = "pytest-8.4.2.tar.gz", hash = "sha256:86c0d0b93306b961d58d62a4db4879f27fe25513d4b969df351abdddb3c30e01"},
+    {file = "pytest-9.2.0-py3-none-any.whl", hash = "sha256:07acdcf88ec174f907dc01af70bf52d49b014bbab03faeeade31c96b18c2e588"},
+    {file = "pytest-9.2.0.tar.gz", hash = "sha256:97c4f3b1f3c7414aa36465e09b8220f1d03627993bd51b1282e193753c80557b"},
 ]
 
 [[package]]
 name = "pytest-cov"
-version = "7.0.0"
+version = "7.1.0"
 requires_python = ">=3.9"
 summary = "Pytest plugin for measuring coverage."
 dependencies = [
@@ -1815,48 +1815,48 @@ dependencies = [
     "pytest>=7",
 ]
 files = [
-    {file = "pytest_cov-7.0.0-py3-none-any.whl", hash = "sha256:3b8e9558b16cc1479da72058bdecf8073661c7f57f7d3c5f22a1c23507f2d861"},
-    {file = "pytest_cov-7.0.0.tar.gz", hash = "sha256:33c97eda2e049a0c5298e91f519302a1334c26ac65c1a483d6206fd458361af1"},
+    {file = "pytest_cov-7.1.0-py3-none-any.whl", hash = "sha256:a0461110b7865f9a271aa1b51e516c9a95de9d696734a2f71e3e78f46e1d4678"},
+    {file = "pytest_cov-7.1.0.tar.gz", hash = "sha256:30674f2b5f6351aa09702a9c8c364f6a01c27aae0c1366ae8016160d1efc56b2"},
 ]
 
 [[package]]
 name = "pytest-loguru"
-version = "0.4.0"
+version = "0.4.2"
 requires_python = ">=3.8"
 summary = "Pytest Loguru"
 dependencies = [
     "loguru",
+    "pytest>=6.2",
 ]
 files = [
-    {file = "pytest_loguru-0.4.0-py3-none-any.whl", hash = "sha256:3cc7b9c6b22cb158209ccbabf0d678dacd3f3c7497d6f46f1c338c13bee1ac77"},
-    {file = "pytest_loguru-0.4.0.tar.gz", hash = "sha256:0d9e4e72ae9bfd92f774c666e7353766af11b0b78edd59c290e89be116050f03"},
+    {file = "pytest_loguru-0.4.2-py3-none-any.whl", hash = "sha256:282bba4c27c72e9cdea0680fb455642919649bf7f3a110723275cbfe3c40a44b"},
+    {file = "pytest_loguru-0.4.2.tar.gz", hash = "sha256:ad365b4149a99e6cc26cde01d225e776617bffbce3af3fc6d90fdb9fb34c9302"},
 ]
 
 [[package]]
 name = "pytest-mock"
-version = "3.15.1"
-requires_python = ">=3.9"
+version = "3.17.0"
+requires_python = ">=3.10"
 summary = "Thin-wrapper around the mock package for easier use with pytest"
 dependencies = [
     "pytest>=6.2.5",
 ]
 files = [
-    {file = "pytest_mock-3.15.1-py3-none-any.whl", hash = "sha256:0a25e2eb88fe5168d535041d09a4529a188176ae608a6d249ee65abc0949630d"},
-    {file = "pytest_mock-3.15.1.tar.gz", hash = "sha256:1849a238f6f396da19762269de72cb1814ab44416fa73a8686deac10b0d87a0f"},
+    {file = "pytest_mock-3.17.0-py3-none-any.whl", hash = "sha256:1b82aa4b37137248bd687055e109723debeb07b489de1565297dc9589c5f2d6b"},
+    {file = "pytest_mock-3.17.0.tar.gz", hash = "sha256:e36576e0985e01027e999891e7a966c67822d40c89ef1b4c8b6e22737e3590b4"},
 ]
 
 [[package]]
 name = "pytest-randomly"
-version = "4.0.1"
-requires_python = ">=3.9"
+version = "5.1.0"
+requires_python = ">=3.11"
 summary = "Pytest plugin to randomly order tests and control random.seed."
 dependencies = [
-    "importlib-metadata>=3.6; python_version < \"3.10\"",
-    "pytest",
+    "pytest>=8",
 ]
 files = [
-    {file = "pytest_randomly-4.0.1-py3-none-any.whl", hash = "sha256:e0dfad2fd4f35e07beff1e47c17fbafcf98f9bf4531fd369d9260e2f858bfcb7"},
-    {file = "pytest_randomly-4.0.1.tar.gz", hash = "sha256:174e57bb12ac2c26f3578188490bd333f0e80620c3f47340158a86eca0593cd8"},
+    {file = "pytest_randomly-5.1.0-py3-none-any.whl", hash = "sha256:fb9004e6821422291087d0294fd62f45ff304094db11fbdff8f2fe1ed20764d8"},
+    {file = "pytest_randomly-5.1.0.tar.gz", hash = "sha256:cdf8af20419969d273b97c8e7c8d688200807e815bdc733cf2a6af183080ad58"},
 ]
 
 [[package]]
@@ -2564,10 +2564,10 @@ files = [
 
 [[package]]
 name = "xdoctest"
-version = "1.3.0"
+version = "1.3.2"
 requires_python = ">=3.8"
 summary = "A rewrite of the builtin doctest module"
 files = [
-    {file = "xdoctest-1.3.0-py3-none-any.whl", hash = "sha256:b546accaecae2fd0a14e8d8e125550832f3f11981629324519d057e218dd348f"},
-    {file = "xdoctest-1.3.0.tar.gz", hash = "sha256:f92cb99a3be6011c57bb94613a26b09a268e0095e926b4559132d135d8f6c9d4"},
+    {file = "xdoctest-1.3.2-py3-none-any.whl", hash = "sha256:052118c8efb2b4cfb54485d328915b9e7b44da37c64b0998ca6aa21193dcb601"},
+    {file = "xdoctest-1.3.2.tar.gz", hash = "sha256:bf6078c4fc0d60aafd8753fccdc435c95f26a640508e606d188d96f48359f0aa"},
 ]
