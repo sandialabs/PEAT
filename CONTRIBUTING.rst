@@ -322,6 +322,7 @@ Notes
 ^^^^^
 
 - `pre-commit <https://pre-commit.com/>`__ is used to ensure common issues are caught before they're committed and pushed. For example, commit message format (conventional commits), linting or formatting issues, etc.
+- `zizmor <https://docs.zizmor.sh/>`__ checks the GitHub Actions workflows in ``.github/workflows/`` for security issues, in pre-commit and in CI (the ``GitHub Actions Security Analysis`` workflow). Its configuration is in ``.github/zizmor.yml``. Fix findings where possible; if a finding has to stay, ignore it in that file with a comment explaining why.
 - `PDM <https://pdm-project.org>`__ is used for tooling and dependency management
 - Edits to the code (``.py`` files) don't necessitate a reinstall if environment was created with PDM (``pdm install -d``). You only need to install on first setup, or if the dependencies change (these are defined in ``pyproject.toml``).
 - Tests are run using ``pytest``
@@ -380,6 +381,40 @@ Helpful PDM commands
 
    # Build docker
    pdm run build-docker
+
+   # Update the lockfile of the GitHub Actions (see "Updating GitHub Actions")
+   pdm run update-actions
+
+Updating GitHub Actions
+^^^^^^^^^^^^^^^^^^^^^^^
+The GitHub workflows refer to each action by a full version tag, such as ``actions/checkout@v7.0.1``. The lockfile, `.github/workflows/actions.lock <https://github.com/sandialabs/PEAT/blob/main/.github/workflows/actions.lock>`__, records the commit of each action and of the actions that it uses. GitHub Actions runs only the recorded commits. Refer to `Workflow dependency lockfiles <https://docs.github.com/en/actions/concepts/security/workflow-dependency-lockfiles>`__ for more information.
+
+Do not edit the lockfile by hand. The `gh actions-lock <https://github.com/github/gh-actions-lock>`__ extension of the `GitHub CLI <https://cli.github.com/>`__ writes it. To install the extension, run:
+
+.. code-block:: bash
+
+   gh extension install github/gh-actions-lock
+
+To update the version of an action, or after you add a workflow or change a ``uses:`` line:
+
+#. Change the version tag in the ``uses:`` line, for example ``@v7.0.1`` to ``@v7.0.2``.
+#. Update the lockfile from the root of the repository:
+
+   .. code-block:: bash
+
+      pdm run update-actions
+
+#. Review the changes, then commit the lockfile together with the workflow files.
+
+To check the lockfile without changes to any files, run:
+
+.. code-block:: bash
+
+   pdm run verify-actions
+
+If a command reports an error, refer to the `troubleshooting guide <https://github.com/github/gh-actions-lock/blob/main/docs/troubleshooting.md>`__ of the extension.
+
+The ``Actions lockfile`` job of the `Core Tests workflow <https://github.com/sandialabs/PEAT/blob/main/.github/workflows/tests.yml>`__ runs the same check for every push and every pull request.
 
 
 PR Review Guidelines
